@@ -4,6 +4,7 @@
     <string name="helper_intro">Dá à Skriba a caneta rápida dos aparelhos Viwoods. Não precisa de abrir esta app: a Skriba liga-se a ela sozinha quando abre uma nota.</string>
     <string name="helper_device_ok">✓ Aparelho compatível (Viwoods)</string>
     <string name="helper_device_no">✗ Este aparelho não tem a caneta rápida do Viwoods</string>
+    <string name="helper_not_needed_android16">✓ Não necessária neste Viwoods (Android 16+): a Skriba já gere o ecrã diretamente. Estamos a trabalhar com a Viwoods para conseguir reduzir ainda mais a latência da caneta.</string>
     <string name="helper_skriba_ok">✓ A Skriba está instalada</string>
     <string name="helper_skriba_no">✗ A Skriba não está instalada</string>
     <string name="helper_connected">● Caneta rápida ativa na Skriba</string>

@@ -4,6 +4,7 @@
     <string name="helper_intro">Gives Skriba the fast pen of Viwoods devices. You don\'t need to open this app: Skriba connects to it by itself when you open a note.</string>
     <string name="helper_device_ok">✓ Compatible device (Viwoods)</string>
     <string name="helper_device_no">✗ This device has no Viwoods fast pen</string>
+    <string name="helper_not_needed_android16">✓ Not needed on this Viwoods (Android 16+): Skriba handles the screen directly. We are working with Viwoods to further reduce stylus latency.</string>
     <string name="helper_skriba_ok">✓ Skriba is installed</string>
     <string name="helper_skriba_no">✗ Skriba is not installed</string>
     <string name="helper_connected">● Fast pen active in Skriba</string>

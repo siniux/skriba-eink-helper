@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Binder
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -39,6 +40,16 @@ class InkBridgeService : Service() {
         const val CODE_POSITION = IBinder.FIRST_CALL_TRANSACTION + 7    // int x, int y
 
         const val SKRIBA_PACKAGE = "pt.flick.skriba"
+
+        /**
+         * Em Android 16+ (API 36+, ex.: Viwoods AiPaper Go), o sistema bloqueia a libpaintworker.so
+         * para apps de terceiros. A app auxiliar fica inativa para nunca dar force close e a Skriba
+         * gere o ecra diretamente.
+         */
+        const val MAX_ANDROID_SDK_FOR_HELPER = 35
+
+        internal fun isOsSupportedForHardwareWriting(sdkInt: Int): Boolean =
+            sdkInt <= MAX_ANDROID_SDK_FOR_HELPER
 
         /**
          * SHA-256 (hex, sem ':') dos certificados aceites para a Skriba: o da Play Store
@@ -76,6 +87,7 @@ class InkBridgeService : Service() {
                 return super.onTransact(code, data, reply, flags)
             }
             if (!callerAllowed(Binder.getCallingUid())) return false
+            if (!isOsSupportedForHardwareWriting(Build.VERSION.SDK_INT)) return true
             try {
                 // Le tudo ja (o Parcel e reciclado ao sair daqui) e trata na thread principal, por ordem.
                 when (code) {
@@ -126,6 +138,14 @@ class InkBridgeService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder {
+        if (!isOsSupportedForHardwareWriting(Build.VERSION.SDK_INT)) {
+            HelperLog.add(
+                this,
+                "=== Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}): app auxiliar nao necessaria neste aparelho (inativa) ==="
+            )
+            skribaConnected = false
+            return binder
+        }
         HelperLog.add(this, "=== Skriba ligou-se | targetSdk ${applicationInfo.targetSdkVersion} ===")
         skribaConnected = true
         main.post { ensureInit() }
@@ -147,6 +167,7 @@ class InkBridgeService : Service() {
 
     private fun ensureInit() {
         if (inited) return
+        if (!isOsSupportedForHardwareWriting(Build.VERSION.SDK_INT)) return
         val e = enote ?: ENoteCalls(this).also { enote = it }
         if (!e.available) return
         e.call("setApplicationContext", applicationContext)

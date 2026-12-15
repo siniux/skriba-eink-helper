@@ -181,6 +181,7 @@ class HelperActivity : Activity() {
     private fun updateStatus() {
         statusView.text = when {
             !deviceSupported() -> getString(R.string.helper_device_no)
+            !InkBridgeService.isOsSupportedForHardwareWriting(Build.VERSION.SDK_INT) -> getString(R.string.helper_not_needed_android16)
             !skribaInstalled() -> getString(R.string.helper_skriba_no)
             InkBridgeService.skribaConnected -> getString(R.string.helper_connected)
             else -> getString(R.string.helper_waiting)

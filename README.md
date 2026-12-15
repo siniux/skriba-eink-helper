@@ -10,6 +10,8 @@ A small helper app that gives **[Skriba](https://play.google.com/store/apps/deta
 
 Viwoods tablets have a hardware "fast pen" mode that draws your stroke on the e-ink screen instantly. The system only allows it for apps built for Android 11 (targetSdk 30) or older, and Google Play requires much newer versions. So Skriba (on Google Play) hands the drawing to this tiny helper, which is allowed to use the fast pen.
 
+> **Note for Viwoods devices running Android 16+ (e.g. AiPaper Go):** This helper app is not needed — Skriba handles the e-ink display mode directly. We are working with Viwoods to further reduce stylus latency on Android 16+.
+
 ## What it does — and what it doesn't
 
 - ✅ Draws the pen stroke on the screen while you write in a Skriba note.
@@ -51,6 +53,8 @@ A debug build accepts any Skriba build, which is handy for development. The offi
 Uma pequena app auxiliar que dá à **Skriba** a caneta rápida, sem atraso, dos tablets e-ink **Viwoods**.
 
 **Porquê uma app à parte?** Os Viwoods têm um modo de "caneta rápida" que desenha o traço no ecrã e-ink no momento. O sistema só o permite a apps feitas para o Android 11 (targetSdk 30) ou anterior, e a Play Store exige versões muito mais recentes. Por isso a Skriba passa o desenho do traço a esta app, que pode usar a caneta rápida.
+
+> **Nota para aparelhos Viwoods com Android 16+ (ex.: AiPaper Go):** Esta app auxiliar não é necessária — a Skriba já gere o ecrã diretamente. Estamos a trabalhar com a Viwoods para conseguir reduzir ainda mais a latência da caneta nestes aparelhos.
 
 **O que faz:** desenha o traço enquanto escreves numa nota da Skriba, só enquanto a nota está aberta. Só fala com a Skriba oficial (confirmado pela assinatura), e a Skriba só fala com esta app oficial.
 
